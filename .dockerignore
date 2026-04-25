@@ -1,0 +1,9 @@
+node_modules
+.next
+.env
+.env.local
+*.log
+build.log
+ts_error.log
+scan_results.json
+security_assessment_report.pdf
