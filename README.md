@@ -1,3 +1,95 @@
+# GenAI-RayaScan
+
+A vulnerability-scanning assistant and research toolkit that combines automated code analysis, CVE triage helpers, and agent-driven workflows to accelerate vulnerability discovery and prioritization.
+
+## Overview
+
+GenAI-RayaScan is a research-focused project that experiments with using program analysis, machine learning, and agentic workflows to find and triage software vulnerabilities across repositories and binaries. It provides scanning helpers, a modular pipeline for analysis, and tooling to assist researchers and security engineers in reproducing and prioritizing findings.
+
+## Problem Statement
+
+Security teams and researchers often face large codebases, noisy signals, and a backlog of CVEs and potential vulnerabilities. Manually triaging and prioritizing findings is time-consuming, inconsistent, and hard to scale.
+
+## Our Solution
+
+GenAI-RayaScan stitches together static and lightweight dynamic analysis, automated CVE/context enrichment, and an agent-like orchestration layer that helps prioritize and triage results. The goal is not to replace human experts but to reduce manual effort and focus analyst time on high-impact issues.
+
+Key capabilities:
+- Automated scanning helpers and scripts for quick repository checks
+- CVE/context enrichment to give findings actionable context
+- An agent-style orchestration layer for reproducible triage flows
+- Lightweight APIs and CLI for batch processing and integration
+
+## What's New / Novelty
+
+- Agentic orchestration for triage: sequences checks and enrichment steps automatically.
+- Integration of small, reproducible scanning tools with contextual CVE lookup.
+- Focus on reproducible researcher workflows (scripts + fixtures) rather than a single monolithic scanner.
+
+## Tech Stack
+
+- Python 3.x for analysis scripts and API glue
+- Lightweight web server (Flask/FastAPI) in `server/` for API endpoints
+- Local scripting and CLI tools in `python_tools/`
+- Shell scripts for repo setup and automation
+- Standard data formats (JSON, CSV) for findings and exports
+
+Files and folders of interest:
+- `server/` — API and integration endpoints
+- `python_tools/` — scanners and helpers
+- `environment/` — task definitions and agents
+- `setup_repo.sh` — repo setup helper created during merge
+
+## How We Built It (approach)
+
+1. Collect simple static checks and small analyzers into `python_tools/`.
+2. Add lightweight CVE enrichment and context lookups.
+3. Build an orchestrator (agent-like) that runs checks, enriches results, and generates prioritized output.
+4. Provide scripts and an API so researchers can run the pipeline repeatedly and reproduce results.
+
+## How to Run (quickstart)
+
+Prerequisites: Python 3.10+ and pip.
+
+1. Create a virtual environment and install dependencies:
+
+   ```bash
+   python -m venv venv
+   venv\Scripts\activate    # Windows
+   pip install -r requirements.txt
+   ```
+
+2. Run the server (if needed):
+
+   ```bash
+   python server/app.py
+   ```
+
+3. Run a scanner script example:
+
+   ```bash
+   python python_tools/security_scanner.py --target path/to/repo
+   ```
+
+See the `python_tools/` folder for more examples and flags.
+
+## Impact
+
+- Reduce analyst triage time by surfacing higher-confidence findings.
+- Make vulnerability research more reproducible via scripts and fixtures.
+- Enable rapid experimentation with agentic triage flows and enrichment strategies.
+
+## Contributing
+
+Contributions are welcome — open an issue or submit a PR. Keep changes focused and add tests or examples when adding analysis logic.
+
+## License
+
+This repository does not include a license file. Add one (for example MIT) if you plan to open-source this project.
+
+---
+
+If you'd like, I can expand any section, add badges, or generate a shorter one-page README for a GitHub landing page.
 ---
 title: Nexus Intelligence — Adversarial Security Reasoning Environment
 emoji: 🛡️
